@@ -238,3 +238,38 @@ Private Sub StyleGrid()
         End If
     Next cell
 End Sub
+
+Private Sub CheckGameOver()
+    Dim grid As Range: Set grid = Range(GRID_RANGE)
+    Dim r As Integer, c As Integer
+    
+    For r = 1 To 4
+        For c = 1 To 4
+            If grid.Cells(r, c).Value = 0 Then Exit Sub
+        Next c
+    Next r
+    
+    For r = 1 To 4
+        For c = 1 To 4
+            If r < 4 Then
+                If grid.Cells(r, c).Value = grid.Cells(r + 1, c).Value Then Exit Sub
+            End If
+            If c < 4 Then
+                If grid.Cells(r, c).Value = grid.Cells(r, c + 1).Value Then Exit Sub
+            End If
+        Next c
+    Next r
+    
+    MsgBox "Game Over! No more moves available.", vbExclamation, "2048"
+
+End Sub
+
+Private Sub CheckWin()
+    Dim cell As Range
+    For Each cell In Range(GRID_RANGE)
+        If cell.Value = 2048 Then
+            MsgBox "You Win!", vbInformation, "2048"
+            Exit Sub
+        End If
+    Next cell
+End Sub
